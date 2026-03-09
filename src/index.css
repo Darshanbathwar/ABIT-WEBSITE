@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee 10s linear infinite;   
+}
+
+.announcement-glow {
+  box-shadow: 0 0 20px rgba(255, 120, 0, 0.5);
+}
+
+/* Flicker effect */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.4; }
+}
+
+.flicker {
+  animation: flicker 4s infinite;
+}
+
+/* VHS flash distortion */
+@keyframes vhsFlash {
+  0% { opacity: 0; }
+  20% { opacity: 0.08; }
+  40% { opacity: 0; }
+  60% { opacity: 0.06; }
+  100% { opacity: 0; }
+}
+
+.vhs-flash {
+  animation: vhsFlash 2s ease-in-out;
+}

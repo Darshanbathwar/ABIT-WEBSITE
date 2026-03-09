@@ -3,11 +3,14 @@ import Home from "./pages/Home";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Routes, Route, useLocation } from "react-router-dom"; // 1. Import useLocation
-import EventsPage from "./pages/EventsPage";
+import UpcomingEvents from "./pages/UpcomingEvents";
+import ArchiveEvents from "./pages/ArchiveEvents";
 import FacultyPage from "./pages/FacultyPage";
 import OurTeam from "./pages/OurTeam";
 import { useEffect, useRef } from "react"; // 2. Import useRef
 import Lenis from "@studio-freight/lenis";
+import SynergyPage from "./pages/SynergyPage";
+import AnnouncementBar from "./components/AnnouncementBar";
 
 function App() {
   const lenisRef = useRef(null); // 3. Create a ref to hold the lenis instance
@@ -45,20 +48,30 @@ function App() {
 
   return (
     <>
-      <div className="bg-black h-full">
-        <Navbar />
-        <main>
-          <Routes>
+     <div className="bg-black min-h-screen flex flex-col">
+
+    {/* Announcement Bar */}
+    <AnnouncementBar />
+
+    {/* Sticky Navbar */}
+    <Navbar />
+
+    {/* Main Content */}
+    <main className="flex-1">
+    <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/events" element={<EventsPage />} />
+            <Route path="/events/upcoming" element={<UpcomingEvents />} />
+            <Route path="/events/archive" element={<ArchiveEvents />} />
             <Route path="/faculty" element={<FacultyPage />} />
             <Route path="/ourteam" element={<OurTeam />} />
             <Route path="*" element={<Home />} />
+            <Route path="/synergy" element={<SynergyPage />} />
+
           </Routes>
         </main>
         <Footer />
       </div>
-    </>
+          </>
   );
 }
 

@@ -5,12 +5,13 @@ import MotivatorsSection from "../components/MotivatorsSection";
 import SponsorsSection from "../components/SponsorsSection";
 import HeroSection from "../components/HeroSection";
 import ScrollVelocity from "../components/ScrollVelocity";
-import HorizontalScroll from "../components/HorizontalScroll";
+import HorizontalScroll from "../components/GallerySection";
+import GallerySection from "../components/GallerySection";
 
 function Home() {
   return (
     <>
-    <div className="overflow-hidden w-full h-full  flex flex-col bg-black">
+    <div className="overflow-hidden w-full h-full  flex flex-col bg-gray-950">
       <div
         style={{
           width: "100%",
@@ -20,7 +21,7 @@ function Home() {
           overflow: "hidden",
         }}
       >
-        {/*This is just the background*/}
+        {/* This is just the background
         <GradientBlinds
           gradientColors={["#FF9FFC", "#5227FF"]}
           angle={0.1}
@@ -34,7 +35,7 @@ function Home() {
           distortAmount={1}
           shineDirection="left"
           mixBlendMode="lighten"
-        />
+        /> */}
       </div>
 
       <HeroSection />
@@ -56,14 +57,10 @@ function Home() {
       <div className="sponsors">
         <SponsorsSection />
       </div>
-      <h2 className="text-4xl md:text-5xl font-bold z-10 text-white mx-auto pt-10">
-        Explore Our Work
-      </h2>
-
-      
-      
+      <div className="gallery">
+        <GallerySection/>
+      </div>
     </div>
-            <HorizontalScroll />
 
     </>
   );
