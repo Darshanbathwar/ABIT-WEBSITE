@@ -1,39 +1,25 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import banner from "../assets/banner.png"; // Make sure this path is correct
+import banner from "../assets/banner.png";
 
 const Footer = () => {
-  // Social links data
   const socialLinks = [
-    {
-      icon: <FaFacebookF />,
-      label: "Facebook",
-      href: "#",
-    },
-    {
-      icon: <FaInstagram />,
-      label: "Instagram",
-      href: "#",
-    },
-    {
-      icon: <FaLinkedinIn />,
-      label: "LinkedIn",
-      href: "#",
-    },
+    { icon: <FaFacebookF />, label: "Facebook", href: "#" },
+    { icon: <FaInstagram />, label: "Instagram", href: "#" },
+    { icon: <FaLinkedinIn />, label: "LinkedIn", href: "#" },
   ];
 
-  // A helper component for link sections to avoid repetition
   const LinkSection = ({ title, links }) => (
     <div>
-      <h3 className="text-white font-semibold tracking-wider uppercase text-glow">
+      <h3 className="text-white text-sm font-semibold tracking-widest uppercase mb-6">
         {title}
       </h3>
-      <ul className="mt-4 space-y-3">
+      <ul className="space-y-4">
         {links.map((link) => (
           <li key={link.name}>
             <a
               href={link.href}
-              className="text-gray-400 hover:text-white hover:underline transition-colors duration-300"
+              className="text-gray-400 hover:text-white transition-all duration-300 text-base"
             >
               {link.name}
             </a>
@@ -44,71 +30,94 @@ const Footer = () => {
   );
 
   return (
-    <footer className="bg-black text-gray-300 border-t border-gray-800 ">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-8">
-          <div className="lg:w-2/5 space-y-6">
-            <img src={banner} alt="ABIT Logo" className="h-28 mx-auto lg:mx-0" />
-            <div className="text-gray-400 text-center lg:text-left">
-              <p className="font-semibold text-white">Location:</p>
-              <p>MCT's Rajiv Gandhi Institute Of Technology,</p>
-              <p>Juhu Versova Link Rd, Versova, Andheri West,</p>
-              <p>Mumbai - 400053</p>
+    <footer className="bg-gray-950 text-gray-300 border-t border-white/10">
+
+      <div className="max-w-7xl mx-auto px-6 py-24">
+
+        {/* Main Grid */}
+        <div className="grid lg:grid-cols-2 gap-20">
+
+          {/* LEFT SECTION */}
+          <div className="space-y-10">
+
+            <img
+              src={banner}
+              alt="ABIT Logo"
+              className="h-24"
+            />
+
+            <p className="text-gray-400 text-base leading-relaxed max-w-lg">
+              The Association of Budding Information Technocrats (ABIT) is the
+              official IT departmental committee focused on fostering
+              innovation, collaboration, technical excellence, and leadership
+              among students.
+            </p>
+
+            <div className="text-gray-400 text-base leading-relaxed space-y-1">
+              <p className="text-white font-medium">Address</p>
+              <p>MCT's Rajiv Gandhi Institute Of Technology</p>
+              <p>Juhu Versova Link Road, Andheri West</p>
+              <p>Mumbai – 400053, Maharashtra, India</p>
             </div>
+
           </div>
 
-          {/* Right side: Navigation Links */}
-          <div className="lg:w-3/5 grid grid-cols-2 md:grid-cols-3 gap-8">
+          {/* RIGHT SECTION */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
+
             <LinkSection
-              title="About Us"
+              title="About ABIT"
               links={[
-                { name: "Faculty", href: "#" },
-                { name: "Team", href: "#" },
+                { name: "Faculty Members", href: "#" },
+                { name: "Core Team", href: "#" },
+                { name: "Our Vision", href: "#" },
               ]}
             />
+
             <LinkSection
               title="Explore"
               links={[
                 { name: "Events", href: "#" },
+                { name: "Synergy 3.0", href: "#" },
                 { name: "Magazine", href: "#" },
               ]}
             />
-             <LinkSection
-              title="Contact"
+
+            <LinkSection
+              title="Connect"
               links={[
-                { name: "Get in Touch", href: "#" },
+                { name: "Contact Us", href: "#" },
+                { name: "Join ABIT", href: "#" },
+                { name: "Collaborations", href: "#" },
               ]}
             />
+
           </div>
+
         </div>
 
-        {/* Bottom section: Copyright and Social Links */}
-        <div className="mt-16 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-6">
-          <div className="text-sm text-gray-500 text-center sm:text-left">
-            <p>&copy; {new Date().getFullYear()} ABITRGIT. All rights reserved.</p>
-            <div className="mt-2 space-x-4">
-              <a href="#" className="hover:text-white transition-colors duration-300">
-                Privacy Policy
-              </a>
-              <span>&middot;</span>
-              <a href="#" className="hover:text-white transition-colors duration-300">
-                Terms of Service
-              </a>
-            </div>
-          </div>
-          <div className="flex space-x-5">
+        {/* Divider */}
+        <div className="mt-20 pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
+
+          <p className="text-gray-500 text-base text-center md:text-left">
+            © {new Date().getFullYear()} ABIT RGIT. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-8">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="text-gray-400 hover:text-white transform hover:-translate-y-1 transition-all duration-300"
+                className="text-gray-400 hover:text-white transition-all duration-300 text-xl"
               >
-                <span className="text-2xl">{social.icon}</span>
+                {social.icon}
               </a>
             ))}
           </div>
+
         </div>
+
       </div>
     </footer>
   );

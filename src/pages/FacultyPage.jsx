@@ -1,127 +1,195 @@
-import React from 'react';
+import React from "react";
+import { motion } from "framer-motion";
+import ankush from "../assets/ankush.png";
+import sunil from "../assets/sunil.png"
+
+/* ===============================
+   DATA
+================================= */
 
 const headOfDepartment = {
-  name: 'Dr. Sunil B. Wankhade',
-  title: 'Professor and HOD',
-  imageUrl: 'https://placehold.co/150x150/E2E8F0/4A5568?text=Dr.+SBW',
+  name: "Dr. Sunil B. Wankhade",
+  title: "Professor & Head of Department",
+  imageUrl:
+    sunil,
 };
 
-const convenors = [
-  { name: 'Prof. Ankush G. Hutke', title: 'Convener and Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+AGH' },
-];
+const convenor = {
+  name: "Prof. Ankush G. Hutke",
+  title: "Convener & Asst. Professor",
+  imageUrl:
+    ankush,
+};
 
 const faculty = [
-    { name: 'Dr. Swati Narwane', title: 'Associate Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Dr.+SN' },
-    { name: 'Prof. Abhay E. Patil', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+AEP' },
-    { name: 'Prof. Rahul Jiwane', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+RJ' },
-    { name: 'Prof. Mrunalinee Soliv', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+MS' },
-    { name: 'Prof. Snehal Bhure', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Dr.+SB' },
-    { name: 'Prof. Pranoti Nage', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+PN' },
-    { name: 'Prof. Renuka Nagpure', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+RN' },
-    { name: 'Prof. Kiran Babar', title: 'Asst. Professor', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=Prof.+KB' },
+  { name: "Dr. Swati Narwane", title: "Associate Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Abhay E. Patil", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Rahul Jiwane", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Mrunalinee Soliv", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Snehal Bhure", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Pranoti Nage", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Renuka Nagpure", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
+  { name: "Prof. Kiran Babar", title: "Asst. Professor", imageUrl: "https://placehold.co/300x350" },
 ];
 
 const staff = [
-    { name: 'Santosh Sir', title: 'Staff', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=staff' },
-    { name: 'Omkar Sir', title: 'Staff', imageUrl: 'https://placehold.co/120x120/E2E8F0/4A5568?text=staff' },
+  { name: "Santosh Sir", title: "Technical Staff", imageUrl: "https://placehold.co/300x350" },
+  { name: "Omkar Sir", title: "Technical Staff", imageUrl: "https://placehold.co/300x350" },
 ];
 
+/* ===============================
+   COMPONENT
+================================= */
 
-const ProfileCard = ({ name, title, imageUrl, isLarge = false }) => {
-  const cardClasses = `
-    bg-neutral-900/60 backdrop-blur-sm border border-indigo-400/20 
-    rounded-3xl text-center text-white p-6 flex flex-col items-center
-    transform hover:scale-105 transition-transform duration-300
-    shadow-lg shadow-indigo-500/10
-    ${isLarge ? 'w-full max-w-md' : 'w-full max-w-[200px]'}
-  `;
-  
-  const imageSize = isLarge ? 'w-40 h-40' : 'w-24 h-24';
-
+export default function FacultyPage() {
   return (
-    <div className={cardClasses}>
-      <img
-        src={imageUrl}
-        alt={`Profile of ${name}`}
-        className={`rounded-full object-cover mb-4 border-2 border-indigo-400/30 ${imageSize}`}
-      />
-      <h3 className={`font-bold ${isLarge ? 'text-2xl' : 'text-lg'}`}>{name}</h3>
-      <p className="text-indigo-300 text-sm">{title}</p>
-    </div>
-  );
-};
+    <div className="relative bg-gray-950 text-white min-h-screen overflow-hidden">
 
-const SectionTitle = ({ children }) => (
-  <h2 className="text-2xl font-semibold text-indigo-300 mb-6 [text-shadow:0_0_8px_rgba(165,180,252,0.2)]">{children}</h2>
-);
+      {/* Ambient Glow */}
+      <div className="absolute top-32 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/5 blur-[200px] pointer-events-none" />
 
-const Star = ({ style }) => <div className="absolute rounded-full bg-indigo-300/50 animate-pulse" style={style}></div>;
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-28">
 
-export default function App() {
-  return (
-    <div className="min-h-screen bg-black text-white font-sans overflow-hidden relative">
-        <div className="absolute top-0 left-0 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl opacity-40 animate-pulse"></div>
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl opacity-40 animate-pulse animation-delay-4000"></div>
-        
-        <Star style={{ top: '10%', left: '15%', width: '3px', height: '3px', animationDelay: '0.5s' }} />
-        <Star style={{ top: '25%', left: '80%', width: '2px', height: '2px', animationDelay: '1s' }} />
-        <Star style={{ top: '50%', left: '5%', width: '2px', height: '2px', animationDelay: '1.5s' }} />
-        <Star style={{ top: '80%', left: '90%', width: '3px', height: '3px', animationDelay: '0.2s' }} />
-        <Star style={{ top: '90%', left: '20%', width: '2px', height: '2px', animationDelay: '2s' }} />
-        <Star style={{ top: '5%', left: '50%', width: '3px', height: '3px', animationDelay: '0.8s' }} />
+        {/* ================= PAGE HEADER ================= */}
+        <header className="text-center mb-24">
+          <h1 className="text-5xl md:text-6xl font-semibold tracking-tight">
+            Faculty & Leadership
+          </h1>
+          <p className="text-gray-400 mt-6 text-lg">
+            Academic excellence driven by experience, mentorship and innovation.
+          </p>
+        </header>
 
-        <div className="relative container mx-auto px-4 py-16">
-            <header className="text-center mb-16">
-                <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-300 to-purple-400 [text-shadow:0_0_10px_rgba(196,181,253,0.3)]">
-                    Meet Our Faculty
-                </h1>
-                <p className="text-lg text-indigo-200 mt-2">
-                    Guiding Innovation in IT
-                </p>
-            </header>
+        {/* ================= HOD + CONVENOR SPOTLIGHT ================= */}
+        <section className="grid lg:grid-cols-2 gap-20 mb-40">
 
-            <main className="space-y-16 flex flex-col items-center">
-                <div className="w-full flex flex-col md:flex-row justify-center items-start gap-8 lg:gap-16">
-                    <section className="w-full md:w-auto flex flex-col items-center">
-                        <SectionTitle>Head of Department</SectionTitle>
-                        <ProfileCard 
-                            name={headOfDepartment.name}
-                            title={headOfDepartment.title}
-                            imageUrl={headOfDepartment.imageUrl}
-                            isLarge={true}
-                        />
-                    </section>
+          {[headOfDepartment, convenor].map((person, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: index * 0.2 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <div className="absolute -inset-8 bg-white/5 blur-3xl rounded-3xl" />
 
-                    <section className="w-full md:w-auto flex flex-col items-center">
-                        <SectionTitle>Convenor</SectionTitle>
-                        <div className="flex flex-row justify-center gap-8">
-                            {convenors.map((person, index) => (
-                                <ProfileCard key={`convenor-${index}`} {...person} />
-                            ))}
-                        </div>
-                    </section>
+              <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+
+                <img
+                  src={person.imageUrl}
+                  alt={person.name}
+                  className="w-full h-[520px] object-cover"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+
+                <div className="absolute bottom-10 left-10">
+                  <p className="uppercase text-xs tracking-[4px] text-gray-400 mb-3">
+                    {person === headOfDepartment ? "Head of Department" : "Convenor"}
+                  </p>
+                  <h2 className="text-2xl font-semibold">
+                    {person.name}
+                  </h2>
+                  <p className="text-gray-400 mt-2 text-sm">
+                    {person.title}
+                  </p>
                 </div>
 
-                <section className="w-full flex flex-col items-center">
-                    <SectionTitle>Faculty</SectionTitle>
-                    <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-                         {faculty.map((person, index) => (
-                            <ProfileCard key={`faculty-${index}`} {...person} />
-                        ))}
-                    </div>
-                </section>
+              </div>
+            </motion.div>
+          ))}
 
-                <section className="w-full flex flex-col items-center">
-                    <SectionTitle>Staff</SectionTitle>
-                    <div className="flex md:flex-row flex-col justify-center gap-6 md:gap-8">
-                        {staff.map((person, index) => (
-                            <ProfileCard key={`staff-${index}`} {...person} />
-                        ))}
-                    </div>
-                </section>
-            </main>
-        </div>
+        </section>
+
+        {/* ================= FACULTY STRUCTURE ================= */}
+        <section className="mb-32">
+
+          <h2 className="text-3xl font-semibold text-center mb-16 tracking-tight">
+            Faculty Members
+          </h2>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12">
+
+            {faculty.map((person, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.05 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
+                className="relative group"
+              >
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+
+                  <img
+                    src={person.imageUrl}
+                    alt={person.name}
+                    className="w-full h-[320px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+
+                  <div className="absolute bottom-6 left-6">
+                    <h3 className="text-lg font-medium">
+                      {person.name}
+                    </h3>
+                    <p className="text-gray-400 text-sm mt-1">
+                      {person.title}
+                    </p>
+                  </div>
+
+                </div>
+              </motion.div>
+            ))}
+
+          </div>
+        </section>
+
+        {/* ================= STAFF ================= */}
+        <section>
+
+          <h2 className="text-3xl font-semibold text-center mb-16 tracking-tight">
+            Technical Staff
+          </h2>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-12 justify-center">
+
+            {staff.map((person, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -8 }}
+                className="relative group"
+              >
+                <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02] backdrop-blur-xl">
+
+                  <img
+                    src={person.imageUrl}
+                    alt={person.name}
+                    className="w-full h-[320px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+
+                  <div className="absolute bottom-6 left-6">
+                    <h3 className="text-lg font-medium">
+                      {person.name}
+                    </h3>
+                    <p className="text-gray-400 text-sm mt-1">
+                      {person.title}
+                    </p>
+                  </div>
+
+                </div>
+              </motion.div>
+            ))}
+
+          </div>
+
+        </section>
+
+      </div>
     </div>
   );
 }
-
